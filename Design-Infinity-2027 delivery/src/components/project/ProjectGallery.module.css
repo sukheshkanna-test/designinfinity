@@ -1,0 +1,26 @@
+.block { display: flex; flex-direction: column; gap: 28px; }
+.frame { position: relative; overflow: hidden; background: var(--surface); }
+.blockHead { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.concept { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 759px) { .concept { grid-template-columns: minmax(0, 1fr); } }
+.concept .frame :global(img) { object-fit: contain !important; background: #fff; }
+.moreRow { display: flex; justify-content: center; padding-top: 24px; }
+.renders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.photos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.photo { position: relative; overflow: hidden; background: var(--surface); grid-column: 1 / -1; }
+.photo[data-span='five'] { grid-column: span 5; margin-top: var(--offset); }
+.photo[data-span='seven'] { grid-column: span 7; margin-top: var(--offset); }
+.photo[data-span='six'] { grid-column: span 6; margin-top: var(--offset); }
+.photoBtn { position: absolute; inset: 0; display: block; width: 100%; }
+@media (max-width: 759px) {
+  .photo[data-span] { grid-column: 1 / -1; margin-top: 0; }
+}
+
+.lightbox { position: fixed; inset: 0; z-index: 95; background: rgba(10, 10, 11, 0.97); display: flex; align-items: center; justify-content: center; }
+.lbImg { width: 88vw; height: 80vh; background: center / contain no-repeat; }
+.lbPrev, .lbNext { position: absolute; top: 80px; bottom: 0; width: 50%; }
+.lbPrev { left: 0; }
+.lbNext { right: 0; }
+.lbClose { position: absolute; top: 20px; right: var(--gutter); z-index: 2; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(10, 10, 11, 0.7); font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; }
+.lbCount { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: var(--muted); }
